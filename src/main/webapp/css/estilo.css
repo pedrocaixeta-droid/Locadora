@@ -1,0 +1,440 @@
+/* ==========================================================
+   LocarFilmes - Tema "Locadora de Filmes"
+   Paleta: preto cinema + vermelho cartaz + dourado ingresso
+   ========================================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@400;600;700&display=swap');
+
+:root {
+    --preto: #0d0d0d;
+    --preto-claro: #1a1a1a;
+    --painel: #1e1e1e;
+    --borda: #2c2c2c;
+    --vermelho: #e50914;
+    --vermelho-escuro: #a3070f;
+    --dourado: #f5c518;
+    --azul: #2ea8ff;
+    --texto: #f2f2f2;
+    --texto-suave: #b3b3b3;
+}
+
+.marca-locadora{
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', Arial, sans-serif;
+    color: var(--texto);
+    background-color: var(--preto);
+    background-image:
+        radial-gradient(circle at 20% 20%, rgba(229, 9, 20, 0.08), transparent 40%),
+        radial-gradient(circle at 80% 0%, rgba(245, 197, 24, 0.06), transparent 35%),
+        radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 100%);
+    background-attachment: fixed;
+}
+
+/* ---------- Menu / Navegação ---------- */
+nav {
+    background: linear-gradient(180deg, var(--preto-claro) 0%, #101010 100%);
+    border-bottom: 4px solid var(--vermelho);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.6);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+/* Tira de perfuração de rolo de filme no topo do menu */
+nav::before {
+    content: "";
+    display: block;
+    height: 10px;
+    background-color: #000;
+    background-image: radial-gradient(circle, var(--dourado) 2.5px, transparent 3px);
+    background-size: 22px 10px;
+    background-position: center;
+    opacity: 0.55;
+}
+
+nav ul {
+    list-style-type: none;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 14px 28px;
+    margin: 0;
+}
+
+.marca-locadora {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex: 0 0 auto;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--dourado);
+    margin-right: 35px !important;
+}
+
+.marca-locadora img {
+    display: block;
+    width: 38px;
+    height: 38px;
+    object-fit: contain;
+}
+
+nav ul li {
+    margin-right: 22px;
+}
+
+nav ul li a {
+    color: var(--texto);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    padding: 8px 4px;
+    position: relative;
+    transition: color 0.25s ease;
+}
+
+nav ul li a::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 0%;
+    height: 2px;
+    background-color: var(--vermelho);
+    transition: width 0.25s ease;
+}
+
+nav ul li a:hover {
+    color: var(--vermelho);
+}
+
+nav ul li a:hover::after {
+    width: 100%;
+}
+
+/* ---------- Títulos ---------- */
+h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    letter-spacing: 3px;
+    text-align: center;
+    text-transform: uppercase;
+    color: var(--dourado) !important;
+    margin: 35px auto 10px;
+    position: relative;
+    display: table;
+    z-index: 1;
+}
+
+h1::before {
+    content: "";
+    display: inline-block;
+    width: 32px;
+    height: 32px;
+    margin-right: 15px;
+    vertical-align: middle;
+    background: url("../img/claquete.png") center / contain no-repeat;
+}
+
+/* Brilho de holofote suave atrás do título */
+h1::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 380px;
+    height: 140px;
+    background: radial-gradient(ellipse, rgba(245, 197, 24, 0.16), transparent 70%);
+    z-index: -1;
+    pointer-events: none;
+}
+
+/* Selo de mensagem estilo "ingresso de cinema" */
+h2 {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 400;
+    color: var(--dourado);
+    background-color: rgba(245, 197, 24, 0.08);
+    display: table;
+    margin: 10px auto 25px;
+    padding: 6px 22px;
+    border-radius: 20px;
+    border: 1px dashed rgba(245, 197, 24, 0.4);
+    position: relative;
+}
+
+h2:not(:empty)::before,
+h2:not(:empty)::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    width: 10px;
+    height: 10px;
+    background: var(--preto);
+    border-radius: 50%;
+    transform: translateY(-50%);
+}
+
+h2:not(:empty)::before {
+    left: -5px;
+}
+
+h2:not(:empty)::after {
+    right: -5px;
+}
+
+/* ---------- Página Inicial (index.jsp) ---------- */
+h1:has(+ p) {
+    font-size: 54px;
+}
+
+h1:has(+ p)::before {
+    content: "";
+    display: block;
+    width: 90px;
+    height: 90px;
+    margin: 0 0 10px;
+    margin-inline: auto;
+    background: url("../img/claquete.png") center / contain no-repeat;
+}
+
+h1 + p {
+    max-width: 560px;
+    margin: 0 auto 6px;
+    padding: 14px 26px;
+    text-align: center;
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--texto);
+    background-color: var(--painel);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
+}
+
+h1 + p + p {
+    max-width: 560px;
+    margin: 16px auto 60px;
+    text-align: center;
+    font-size: 14px;
+    color: var(--texto-suave);
+    background: none;
+    border: none;
+    box-shadow: none;
+    padding: 0;
+}
+
+/* ---------- Formulários ---------- */
+form {
+    background-color: var(--painel);
+    max-width: 620px;
+    margin: 20px auto;
+    padding: 32px 32px 28px;
+    border-radius: 12px;
+    border: 1px solid var(--borda);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Faixa diagonal estilo claquete no topo do formulário */
+form::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 7px;
+    background: repeating-linear-gradient(
+        -45deg,
+        #000 0 10px,
+        var(--dourado) 10px 20px
+    );
+    opacity: 0.85;
+}
+
+form p {
+    display: flex;
+    align-items: center;
+    margin: 14px 0;
+}
+
+label {
+    width: 160px;
+    min-width: 160px;
+    color: var(--dourado) !important;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+input[type="text"],
+input[type="email"],
+input[type="number"],
+input[type="date"],
+select {
+    flex: 1;
+    background-color: #262626;
+    border: 1px solid var(--borda);
+    border-radius: 6px;
+    color: var(--texto);
+    padding: 10px 12px;
+    font-size: 14px;
+    font-family: inherit;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="number"]:focus,
+input[type="date"]:focus,
+select:focus {
+    outline: none;
+    border-color: var(--vermelho);
+    box-shadow: 0 0 0 3px rgba(229, 9, 20, 0.2);
+}
+
+select {
+    cursor: pointer;
+}
+
+/* ---------- Botões ---------- */
+input[type="submit"],
+button {
+    background: linear-gradient(180deg, var(--vermelho) 0%, var(--vermelho-escuro) 100%);
+    color: #ffffff;
+    border: none;
+    border-radius: 6px;
+    padding: 11px 22px;
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(229, 9, 20, 0.35);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+input[type="submit"]:hover,
+button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(229, 9, 20, 0.5);
+}
+
+input[type="submit"]:active,
+button:active {
+    transform: translateY(0);
+}
+
+form#cadastroForm button,
+form#cadastroForm input[type="submit"] {
+    background: #333;
+    box-shadow: none;
+}
+
+form#cadastroForm::before {
+    background: repeating-linear-gradient(-45deg, #000 0 10px, #444 10px 20px);
+    opacity: 0.5;
+}
+
+/* ---------- Tabelas ---------- */
+table {
+    width: 92%;
+    margin: 30px auto 50px;
+    border-collapse: collapse;
+    background-color: var(--painel);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
+}
+
+th {
+    background: linear-gradient(180deg, var(--vermelho) 0%, var(--vermelho-escuro) 100%);
+    color: #ffffff;
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    padding: 14px 10px;
+    border: none;
+    border-bottom: 3px dashed rgba(0, 0, 0, 0.3);
+}
+
+td {
+    padding: 12px 10px;
+    text-align: center;
+    color: var(--texto-suave);
+    font-size: 14px;
+    border-bottom: 1px solid var(--borda);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:nth-child(even) td {
+    background-color: #232323;
+}
+
+tr:hover td {
+    background-color: rgba(229, 9, 20, 0.08);
+    color: var(--texto);
+}
+
+table button {
+    padding: 6px 14px;
+    font-size: 11px;
+    box-shadow: none;
+}
+
+table tr td:nth-last-child(2) button {
+    background: linear-gradient(180deg, var(--azul) 0%, #1a78c2 100%);
+}
+
+table tr td:last-child button {
+    background: linear-gradient(180deg, var(--vermelho) 0%, var(--vermelho-escuro) 100%);
+}
+
+/* ---------- Scrollbar temática ---------- */
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--preto);
+}
+
+::-webkit-scrollbar-thumb {
+    background: var(--vermelho-escuro);
+    border-radius: 5px;
+}
+
+/* ---------- Responsivo ---------- */
+@media (max-width: 700px) {
+    label {
+        width: 120px;
+        min-width: 120px;
+        font-size: 12px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    h1:has(+ p) {
+        font-size: 38px;
+    }
+
+    table {
+        width: 98%;
+        font-size: 12px;
+    }
+}
